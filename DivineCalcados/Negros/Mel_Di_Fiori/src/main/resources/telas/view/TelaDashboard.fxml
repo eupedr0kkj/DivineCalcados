@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="crud_colmeia.DashboardController" 
+      spacing="15" alignment="TOP_CENTER" 
+      style="-fx-background-image: url(../imagens/wallpaper.png); -fx-padding: 15;">
+
+    <!-- Cabeçalho -->
+    <Label text="Dashboard de Estoque"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #252525;" />
+
+    <!-- Botão de Atualização -->
+    <HBox alignment="CENTER_RIGHT">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Atualizar" onAction="#atualizarDashboard" 
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- KPIs PRINCIPAIS -->
+    <HBox spacing="15" alignment="CENTER">
+        <VBox spacing="5" style="-fx-background-color: #2c3e50; -fx-padding: 15; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Total de Modelos" style="-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelTotalCadastrados" text="Carregando..." style="-fx-font-size: 18px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox spacing="5" style="-fx-background-color: #27ae60; -fx-padding: 15; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Estoque Total" style="-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelEstoque" text="Carregando..." style="-fx-font-size: 18px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox spacing="5" style="-fx-background-color: #e67e22; -fx-padding: 15; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Valor Unitário Médio" style="-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelLancamentos" text="Carregando..." style="-fx-font-size: 18px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #9b59b6; -fx-padding: 15; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Valor Total do Estoque" style="-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelTeste" text="Carregando..." style="-fx-font-size: 18px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+    </HBox>
+
+    <!-- KPIs SECUNDÁRIOS -->
+    <HBox spacing="10" alignment="CENTER">
+        <VBox spacing="5" style="-fx-background-color: #e74c3c; -fx-padding: 10; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Estoque Mínimo" style="-fx-font-size: 11px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelEstoqueMinimo" text="0" style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #2ecc71; -fx-padding: 10; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Estoque Máximo" style="-fx-font-size: 11px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelEstoqueMaximo" text="0" style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #f39c12; -fx-padding: 10; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Variação do Mês" style="-fx-font-size: 11px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelVariacaoMes" text="0%" style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #3498db; -fx-padding: 10; -fx-background-radius: 5; -fx-alignment: center;">
+            <Label text="Produto Mais Estocado" style="-fx-font-size: 11px; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Label fx:id="labelProdutoMaisEstocado" text="Nenhum" style="-fx-font-size: 12px; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="100"/>
+        </VBox>
+    </HBox>
+
+    <!-- PROGRESS BARS -->
+    <VBox spacing="10" style="-fx-padding: 15; -fx-background-radius: 5; -fx-alignment: center;">
+        <Label text="Indicadores de Nível" style="-fx-font-size: 16px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+        
+        <HBox spacing="20" alignment="CENTER">
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="Nível de Estoque" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <ProgressBar fx:id="progressEstoque" progress="0" prefWidth="150" prefHeight="15"/>
+            </VBox>
+            
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="Nível de Valor" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <ProgressBar fx:id="progressValor" progress="0" prefWidth="150" prefHeight="15"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- GRÁFICOS DE PIZZA -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox spacing="5">
+            <Label text="Distribuição por Tipo" style="-fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+            <PieChart fx:id="pieChartTipos" prefWidth="300" prefHeight="200"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Distribuição por Material" style="-fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+            <PieChart fx:id="pieChartMateriais" prefWidth="300" prefHeight="200"/>
+        </VBox>
+    </HBox>
+
+   
+
+</VBox>

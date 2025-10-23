@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="crud_colmeia.RelatoriosController"
+            prefWidth="1000"
+            prefHeight="600"
+            stylesheets="@/globalStyle/style.css">
+
+    <VBox spacing="15" AnchorPane.topAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10">
+        
+        <!-- Cabeçalho -->
+        <Label text="Relatórios de Estoque" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white"/>
+        
+        <!-- Controles de Filtro -->
+        <HBox spacing="20" style="-fx-background-color: black;" alignment="CENTER_LEFT">
+            <VBox spacing="5">
+                <Label text="Período:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <ComboBox fx:id="comboPeriodo" prefWidth="150"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Total de Registros:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="labelTotalRegistros" text="0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Período Selecionado:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="labelPeriodoSelecionado" text="Hoje" style="-fx-font-size: 14px; -fx-text-fill: white;"/>
+            </VBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            
+        </HBox>
+
+        <!-- Estatísticas -->
+        <HBox spacing="20" style="-fx-background-color: black; -fx-padding: 15; -fx-background-radius: 5;">
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="Total em Estoque" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="labelTotalEstoque" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            </VBox>
+            
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="Valor Total" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="labelValorTotal" text="R$ 0,00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            </VBox>
+            
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="Valor Médio Unitário" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="labelMediaValor" text="R$ 0,00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Tabela de Relatórios -->
+        <TableView fx:id="tableRelatorios" prefHeight="400" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colIdentificacao" text="Modelo" prefWidth="120"/>
+                <TableColumn fx:id="colLocalizacao" text="Marca" prefWidth="100"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Material" prefWidth="100"/>
+                <TableColumn fx:id="colData" text="Data Cadastro" prefWidth="120"/>
+                <TableColumn fx:id="colQuadros" text="Quantidade" prefWidth="80"/>
+                <TableColumn fx:id="colValor" text="Valor Unitário" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+
+</AnchorPane>

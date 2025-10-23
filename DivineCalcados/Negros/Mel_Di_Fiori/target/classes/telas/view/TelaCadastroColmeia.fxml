@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declaração padrão de arquivo XML -->
+
+<!-- Importações dos componentes JavaFX usados no layout -->
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    💡 CadastroColmeia.fxml
+
+    Tela para cadastro de colmeias no sistema "Mel Di Fiori".
+    Utiliza AnchorPane como container principal.
+    Organiza os campos de entrada em VBox e HBox para layout limpo.
+    Controlada pela classe ColmeiaController.java.
+-->
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_colmeia.ColmeiaCreateController"
+            prefWidth="800" prefHeight="650"
+             stylesheets="@/globalStyle/style.css">
+
+            
+    <!--
+        AnchorPane é um painel que permite posicionar filhos com coordenadas.
+        Definimos largura e altura preferidas da janela.
+        O controller gerencia os eventos e interações desta tela.
+    -->
+
+    <!-- Caixa vertical principal que contém todos os elementos -->
+    <VBox spacing="15" alignment="TOP_LEFT" layoutX="20" layoutY="20" prefWidth="760" prefHeight="610" styleClass="text-field">
+        <!-- Aumentei o spacing de 10 para 15 e dimensões do VBox -->
+        <!-- Posicionamento do VBox dentro do AnchorPane (margem de 20 px da esquerda e topo) -->
+
+        <children>
+
+            <!-- Título da tela -->
+            <Label text="Cadastro de estoque" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 0 0 10 0; -fx-text-fill: #252525;" />
+            <!-- Aumentei o font-size e adicionei padding -->
+
+            <!-- Linha horizontal com label e campo texto para "Identificação" -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Modelo:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <TextField fx:id="txtNumero" promptText="Ex: Air Force" prefWidth="400" prefHeight="35"/>
+                <!-- Aumentei o tamanho do campo -->
+            </HBox>
+
+            <!-- Linha para Data de Instalação com DatePicker -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Data de Instalação:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <DatePicker fx:id="dateInstalacao" prefWidth="400" prefHeight="35"/>
+                <!-- Aumentei o tamanho do DatePicker -->
+            </HBox>
+
+            <!-- Linha para Localização com campo texto -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Marca:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <TextField fx:id="txtLocalizacao" prefWidth="400" prefHeight="35"/>
+            </HBox>
+
+            <!-- Linha para Tipo da Caixa com ComboBox -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Tipo do calçado:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <ComboBox fx:id="comboTipo" promptText="Selecione o tipo" prefWidth="400" prefHeight="35"/>
+                <!-- Aumentei o tamanho do ComboBox -->
+            </HBox>
+
+            <!-- Linha para Número de Quadros com Spinner -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Quantidade a pôr em estoque:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <Spinner fx:id="spinnerNumeroQuadros" prefWidth="400" prefHeight="35"/>
+                <!-- Aumentei o tamanho do Spinner -->
+            </HBox>
+
+            <!-- Linha para Situação com ComboBox -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Material:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <ComboBox fx:id="comboSituacao" promptText="Selecione uma opção" prefWidth="400" prefHeight="35"/>
+            </HBox>
+
+            <!-- Área para observações com label e TextArea -->
+            <VBox spacing="8" prefHeight="120">
+                <Label text="Observações:" style="-fx-font-size: 14px;"/>
+                <TextArea fx:id="txtObservacoes" prefRowCount="4" prefWidth="740" prefHeight="80"/>
+                <!-- Aumentei a TextArea -->
+            </VBox>
+
+            <!-- Linha para Valor unitário -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="40">
+                <Label text="Valor por unidade:" style="-fx-font-size: 14px; -fx-min-width: 150;"/>
+                <TextField fx:id="txtValor" promptText="Ex: 240.50" prefWidth="400" prefHeight="35"/>
+                <!-- Aumentei o campo de valor -->
+            </HBox>
+
+            <!-- Espaço flexível para empurrar os botões para baixo -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Linha com botões Salvar, Limpar e Cancelar -->
+            <HBox spacing="20" alignment="CENTER" prefHeight="50">
+                <Button text="Salvar" onAction="#salvarColmeia" prefWidth="100" prefHeight="40" 
+                        style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Button text="Limpar" onAction="#limparCampos" prefWidth="100" prefHeight="40"
+                        style="-fx-font-size: 14px;"/>
+                <Button text="Cancelar" onAction="#cancelar" prefWidth="100" prefHeight="40"
+                        style="-fx-font-size: 14px;"/>
+            </HBox>
+
+        </children>
+
+        <!-- Define as margens internas do VBox -->
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20" />
+            <!-- Aumentei o padding -->
+        </padding>
+
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,460 @@
+/* ========================================== FUNDO GLOBAL ================================================================================== */
+/* .root: estilos aplicados a todo o aplicativo */
+.root {
+    -fx-font-family: "Verdana", sans-serif;       /* define a família de fontes padrão      ou   -fx-font-family: "Segoe UI", sans-serif;*/
+    -fx-background-image: url("../imagens/wallpaper.png");                /* (🌼 Mel Suave  Pólen Claro) é excelente para fundo de tela background */
+  }
+  
+  
+  /* =================================== MENU LATERAL ================================================================================== */
+  /* .area-padrao: container do menu lateral */
+  .area-padrao {
+      -fx-background-color: #00000038;
+      -fx-background-size: cover;
+      -fx-background-position: center;
+      -fx-background-repeat: no-repeat;
+      -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 10, 0, 0, 2);
+      -fx-border-color: transparent;
+      -fx-border-width: 0;
+      
+      -fx-padding: 0 10 10 10;
+  }
+  
+  /* =================================== EFEITO HOLOGRÁFICO PARA BOTÕES DO MENU ================================================================================== */
+  
+  
+  /* =================================== BOTÕES COM HOVER ÚNICOS ================================================================================== */
+  
+  /* Botão Dashboard - Efeito Neon Azul */
+  .botao-dashboard {
+      -fx-background-color: #111;
+      -fx-alignment: center;
+      -fx-pref-width: 150px;
+      -fx-pref-height: 80px;
+      -fx-background-radius: 5px;
+      -fx-border-radius: 5px;
+      
+      -fx-transition: all 0.5s ease;
+      -fx-cursor: hand;
+      -fx-border-color: transparent;
+      -fx-border-width: 2px;
+  }
+  
+  .botao-dashboard .text {
+      -fx-fill: #ffffff;
+      -fx-font-size: 2rem;
+      -fx-font-weight: bold;
+  }
+  
+  .botao-dashboard:hover {
+      -fx-scale-x: 1.05;
+      -fx-scale-y: 1.05;
+      -fx-effect: dropshadow(gaussian, #252525, 20, 0.7, 0, 0);
+      -fx-background-color: #ffffff;
+      -fx-border-color: #252525;
+  }
+  
+  /* Botão Caixas - Efeito Verde Tecnológico */
+  .botao-caixas {
+      -fx-background-color: #111111;
+      -fx-alignment: center;
+      -fx-pref-width: 150px;
+      -fx-pref-height: 80px;
+      -fx-background-radius: 5px;
+      -fx-border-radius: 5px;
+      
+      -fx-transition: all 0.5s ease;
+      -fx-cursor: hand;
+      -fx-border-color: transparent;
+      -fx-border-width: 2px;
+  }
+  
+  .botao-caixas .text {
+      -fx-fill: #ffffff;
+      -fx-font-size: 2rem;
+      -fx-font-weight: bold;
+  }
+  
+  .botao-caixas:hover {
+      -fx-scale-x: 1.05;
+      -fx-scale-y: 1.05;
+      -fx-effect: dropshadow(gaussian, #252525, 20, 0.7, 0, 0);
+      -fx-background-color: #ffffff;
+      -fx-border-color: #252525;
+  }
+  
+  /* Botão Vendas - Mesmo estilo dos outros botões */
+  .botao-vendas {
+      -fx-background-color: #111111;
+      -fx-alignment: center;
+      -fx-pref-width: 150px;
+      -fx-pref-height: 80px;
+      -fx-background-radius: 5px;
+      -fx-border-radius: 5px;
+      
+      -fx-transition: all 0.5s ease;
+      -fx-cursor: hand;
+      -fx-border-color: transparent;
+      -fx-border-width: 2px;
+  }
+  
+  .botao-vendas .text {
+      -fx-fill: #ffffff;
+      -fx-font-size: 2rem;
+      -fx-font-weight: bold;
+  }
+  
+  .botao-vendas:hover {
+      -fx-scale-x: 1.05;
+      -fx-scale-y: 1.05;
+      -fx-effect: dropshadow(gaussian, #252525, 20, 0.7, 0, 0);
+      -fx-background-color: #ffffff;
+      -fx-border-color: #252525;
+  }
+  
+  /* Botão Relatórios - Efeito Laranja Energético */
+  .botao-relatorios {
+      -fx-background-color: #111;
+      -fx-alignment: center;
+      -fx-pref-width: 150px;
+      -fx-pref-height: 80px;
+      -fx-background-radius: 5px;
+      -fx-border-radius: 5px;
+     
+      -fx-transition: all 0.5s ease;
+      -fx-cursor: hand;
+      -fx-border-color: transparent;
+      -fx-border-width: 2px;
+  }
+  
+  .botao-relatorios .text {
+      -fx-fill: #ffffff;
+      -fx-font-size: 2rem;
+      -fx-font-weight: bold;
+      
+  }
+  
+  .botao-relatorios:hover {
+      -fx-scale-x: 1.05;
+      -fx-scale-y: 1.05;
+      -fx-effect: dropshadow(gaussian, #252525, 20, 0.7, 0, 0);
+      -fx-background-color: #ffffff;
+      -fx-border-color: #252525;
+  }
+  
+  /* Botão Sair - Efeito Vermelho Suave */
+  .botao-sair {
+      -fx-background-color: #111;
+      -fx-alignment: center;
+      -fx-pref-width: 150px;
+      -fx-pref-height: 80px;
+      -fx-background-radius: 5px;
+      -fx-border-radius: 5px;
+     
+      -fx-transition: all 0.5s ease;
+      -fx-cursor: hand;
+      -fx-border-color: transparent;
+      -fx-border-width: 2px;
+  }
+  
+  .botao-sair .text {
+      -fx-fill: #ffffff;
+      -fx-font-size: 2rem;
+      -fx-font-weight: bold;
+  }
+  
+  .botao-sair:hover {
+      -fx-scale-x: 1.05;
+      -fx-scale-y: 1.05;
+      -fx-effect: dropshadow(gaussian, #252525, 20, 0.7, 0, 0);
+      -fx-background-color: #ffffff;
+      -fx-border-color: #252525;
+  }
+  
+  /* Efeito para ícones nos botões personalizados */
+  .botao-dashboard:hover .font-Icon,
+  .botao-caixas:hover .font-Icon,
+  .botao-vendas:hover .font-Icon,
+  .botao-relatorios:hover .font-Icon,
+  .botao-sair:hover .font-Icon {
+      -fx-fill: white;
+      -fx-effect: dropshadow(gaussian, white, 10, 0.5, 0, 0);
+  }
+  
+  /* Efeito de brilho pulsante */
+  .botao-dashboard:pressed {
+      -fx-effect: dropshadow(gaussian, #252525, 30, 0.9, 0, 0);
+  }
+  
+  /* Efeito de transição suave para o texto */
+  .botao-dashboard .text,
+  .botao-caixas .text,
+  .botao-vendas .text,
+  .botao-relatorios .text,
+  .botao-sair .text {
+      -fx-transition: all 0.3s ease;
+  }
+  
+  .botao-dashboard:hover .text,
+  .botao-caixas:hover .text,
+  .botao-vendas:hover .text,
+  .botao-relatorios:hover .text,
+  .botao-sair:hover .text {
+      -fx-fill: rgb(0, 0, 0);
+      -fx-effect: dropshadow(gaussian, white, 15, 0.7, 0, 0);
+  }
+  
+  /* =================================== CABEÇALHO =============================================================================== */
+              /* ==== CABEÇALHO (melhorias visu-s) ==== */
+              .cabecalho {
+                  -fx-background-color: #00000038;
+                  -fx-background-size: cover;
+                  -fx-background-position: center;
+                  -fx-background-repeat: no-repeat;
+                -fx-padding: 12 16;
+                -fx-border-width: 0;  /* Remove bordas */
+                -fx-border-color: transparent;
+              }
+  
+              .label.titulo-principal {
+                  -fx-font-family: "Segoe UI", sans-serif;
+                  -fx-font-size: 20px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #ffffff;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 0, 2);
+                  -fx-background-radius: 20px; /* bordas arredondadas */
+                  -fx-cursor: hand;
+  
+              }
+  
+              .relogio-label {
+                  -fx-font-size: 16pt;        /* Fonte maior para o relógio */
+                  -fx-text-fill: #f4f4f2;
+                  -fx-font-family: "Consolas", "Courier New", monospace;
+                  -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.3) , 2, 0.0 , 1, 1 );
+              }
+  
+  
+              .font-Icon-Relogio {
+                  -fx-icon-size: 20px;
+                  -fx-fill: #F4f4f2;
+              }
+  
+  
+              /* Nome do usuário */
+              .nome-usuario {
+                  -fx-font-size: 16px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #ffffff;
+                  -fx-padding: 0 10 0 0; /* espaçamento à direita para separar da imagem */
+                  -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 0, 2);
+                  -fx-background-radius: 20px; /* bordas arredondadas */
+                  -fx-cursor: hand;
+              }
+  
+  
+              /* Estilo da imagem do usuário (ImageView) */
+              .image-view {
+                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 4, 0, 0, 2);
+                  -fx-background-radius: 20px; /* bordas arredondadas */
+                  -fx-cursor: hand;
+              }
+  
+              /* Botão de pesquisa */
+              .botao-pesquisa {
+                  /* Herdar o estilo base dos botões */
+                  -fx-background-color: transparent; /* fundo transparente, para não ficar igual aos botões "normais" */
+                  -fx-padding: 5; /* padding igual aos outros botões (ajuste conforme o seu) */
+                  -fx-cursor: hand;
+                  -fx-border-color: transparent;
+                  -fx-effect: none;
+  
+                  /* Se quiser, ajuste a largura e altura para ficar igual aos outros botões */
+                  -fx-min-width: 40px;
+                  -fx-min-height: 40px;
+                  -fx-alignment: center;
+              }
+  
+              .font-Icon {
+                  -fx-font-size: 18px; /* Ajuste conforme o tamanho dos seus ícones nos botões */
+                  -fx-fill: #000000; /* Cor padrão dos ícones */
+              }
+  
+              /* Efeito hover no botão */
+              .botao-pesquisa:hover {
+                      -fx-background-color: rgba(255, 255, 255, 0.664);
+                      -fx-text-fill: #000000;
+              }
+  
+  
+  
+  /* ======================================== Campos de texto ======================================================================== */
+  .text-field {
+      -fx-background-color: #c7c7c7a4;
+      -fx-border-color: #000000;
+      -fx-border-radius: 4;
+      -fx-background-radius: 4;
+      -fx-padding: 6;
+  }
+  
+  
+  
+  .text-field:focused {
+      -fx-border-color: #2222226c;
+  }
+  
+  
+  /* ========================================== BOTÕES ================================================================================  */
+  /* .button: estilo base para botões  aparência padrão dos botões DO MENU  */
+  .button {
+  
+          -fx-background-color: #292929;
+          -fx-text-fill: #ffffff;
+          -fx-font-size: 14px;
+          -fx-font-weight: normal;
+          -fx-alignment: CENTER_LEFT;
+          -fx-padding: 8 16 8 12;
+            -fx-cursor: hand;                                 /* cursor "mãozinha" no hover */
+            -fx-graphic-text-gap: 12px; 					  /* espaço maior entre ícone e texto */
+  }
+  
+  
+  /* .button:hover: estado ao passar o mouse */
+  .button:hover {                                   /* hover sobre botões */
+      -fx-background-color: #ffffff;
+      -fx-text-fill: #231f20;
+  }
+  
+  
+  .font-Icon {
+      -fx-icon-size: 18px;
+      -fx-fill: #ffffff;
+  }
+  
+  /* Ícone quando o botão está com hover */
+  .button:hover .font-Icon {
+      -fx-fill: #292929; /* mesma cor do texto no hover */
+  }
+  
+  
+  /* .button: estilo base para botões  aparência padrão dos botões DO BODY */
+  .button02 {
+  
+          -fx-background-color: rgba(163, 163, 163, 0.445);
+          -fx-text-fill: #ffffff;
+          -fx-font-size: 14px;
+          -fx-font-weight: normal;
+          -fx-alignment: CENTER_LEFT;
+          -fx-padding: 8 16 8 12;
+            -fx-cursor: hand;                                 /* cursor "mãozinha" no hover */
+            -fx-graphic-text-gap: 12px; 					  /* espaço maior entre ícone e texto */
+  }
+  
+  /* Estilos para a tela de relatórios */
+  .titulo-principal {
+      -fx-font-size: 24px;
+      -fx-font-weight: bold;
+      -fx-text-fill: #2c3e50;
+  }
+  
+  .button02 {
+      -fx-background-color: #22222269;
+      -fx-text-fill: #ffffff;
+      -fx-font-weight: bold;
+      -fx-padding: 8 15;
+      -fx-background-radius: 5;
+  }
+  
+  .button02:hover {
+      -fx-background-color: #ffffff;
+  }
+  
+  /* Estilos para as estatísticas */
+  .stat-box {
+      -fx-background-color: #ecf0f1;
+      -fx-padding: 15;
+      -fx-background-radius: 5;
+      -fx-border-color: #bdc3c7;
+      -fx-border-radius: 5;
+  }
+
+  /* ========================================== TELA DE LOGIN ================================================================================== */
+
+/* Estilos específicos para a tela de login */
+.login-background {
+    -fx-background-color: linear-gradient(to bottom right, #2c3e50, #3498db);
+}
+
+.login-container {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 40;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, 0, 0);
+}
+
+.login-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-fill: #2c3e50;
+}
+
+.login-subtitle {
+    -fx-font-size: 14px;
+    -fx-fill: #7f8c8d;
+}
+
+.login-field {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-font-size: 14px;
+    -fx-pref-height: 45;
+    -fx-pref-width: 280;
+}
+
+.login-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 5;
+    -fx-pref-height: 45;
+    -fx-pref-width: 280;
+}
+
+.login-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.login-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3498db;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.demo-info {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 5;
+    -fx-padding: 15;
+}
+
+/* Checkbox estilo moderno */
+.check-box {
+    -fx-text-fill: #2c3e50;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #3498db;
+    -fx-border-color: #3498db;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}

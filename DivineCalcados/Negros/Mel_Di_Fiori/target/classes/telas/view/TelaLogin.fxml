@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="crud_colmeia.LoginController"
+            stylesheets="@/globalStyle/style.css"
+            prefWidth="900" prefHeight="600">
+
+    <style>
+        .root {
+            -fx-background-color: linear-gradient(to bottom right, #2c3e50, #3498db);
+        }
+    </style>
+
+    <VBox spacing="0" alignment="CENTER" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        
+        <!-- Container Principal -->
+        <HBox alignment="CENTER" spacing="40" style="-fx-padding: 30;">
+            
+            <!-- Lado Esquerdo - Informações -->
+            <VBox alignment="CENTER_LEFT" spacing="15" prefWidth="350">
+                <ImageView fitWidth="100" fitHeight="100" preserveRatio="true">
+                    <image>
+                        <Image url="@/imagens/LogoDivine-removebg-preview.png"/>
+                    </image>
+                </ImageView>
+                
+                <Label text="Divine Calçados" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                
+                <Label text="Sistema de Gerenciamento de Estoque" 
+                       style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 16px;"/>
+                
+                <VBox spacing="10" style="-fx-padding: 15 0;">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✓" style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+                        <Label text="Controle completo do estoque" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                    </HBox>
+                    
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✓" style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+                        <Label text="Relatórios detalhados" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                    </HBox>
+                    
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✓" style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;"/>
+                        <Label text="Dashboard interativo" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Lado Direito - Formulário de Login -->
+            <VBox fx:id="loginContainer" spacing="15" alignment="CENTER" 
+                  style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 30; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 15, 0, 0, 0);"
+                  prefWidth="320">
+
+                <Label text="Fazer Login" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                
+                <Label text="Entre com suas credenciais para acessar o sistema" 
+                       style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;" 
+                       maxWidth="250" textAlignment="CENTER"/>
+
+                <VBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 10 0;">
+                    <!-- Campo Username -->
+                    <VBox spacing="5">
+                        <Label text="Usuário" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextField fx:id="txtUsername" promptText="Digite seu usuário" 
+                                 prefWidth="260" prefHeight="40"
+                                 style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7; -fx-font-size: 14px;"/>
+                    </VBox>
+
+                    <!-- Campo Password -->
+                    <VBox spacing="5">
+                        <Label text="Senha" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <PasswordField fx:id="txtPassword" promptText="Digite sua senha" 
+                                     prefWidth="260" prefHeight="40"
+                                     style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7; -fx-font-size: 14px;"/>
+                    </VBox>
+
+                    <!-- Checkbox Lembrar -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="checkLembrar"/>
+                        <Label text="Manter conectado" style="-fx-text-fill: #2c3e50;"/>
+                    </HBox>
+
+                    <!-- Mensagem de Erro -->
+                    <Label fx:id="labelMensagem" prefWidth="260" wrapText="true" 
+                           style="-fx-font-size: 12px; -fx-padding: 5 0;"/>
+
+                    <!-- Botão Login -->
+                    <Button text="Entrar no Sistema" onAction="#fazerLogin" 
+                            prefWidth="260" prefHeight="42"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 5;"/>
+                </VBox>
+
+                <!-- Link Recuperar Senha -->
+                <Button text="Esqueci minha senha" onAction="#recuperarSenha"
+                        style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-underline: true; -fx-cursor: hand; -fx-border-color: transparent;"/>
+
+                <!-- Informações de Acesso -->
+                <VBox spacing="5" alignment="CENTER" style="-fx-background-color: #f8f9fa; -fx-background-radius: 5; -fx-padding: 12; -fx-border-color: #e9ecef; -fx-border-radius: 5;">
+                    <Label text="Acesso de Demonstração" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                    <Label text="Usuário: admin | Senha: admin123" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;" textAlignment="CENTER"/>
+                </VBox>
+
+            </VBox>
+        </HBox>
+
+        <!-- Rodapé -->
+        <VBox alignment="CENTER" style="-fx-padding: 15; -fx-background-color: rgba(0,0,0,0.1);" HBox.hgrow="ALWAYS">
+            <Label text="© 2024 Divine Calçados. Todos os direitos reservados." 
+                   style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>
